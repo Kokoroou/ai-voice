@@ -1,0 +1,23 @@
+# Web framework
+fastapi>=0.110
+uvicorn[standard]>=0.27
+
+# Audio processing
+faster-whisper>=1.0
+av>=12.0
+numpy>=1.24
+
+# Voice activity detection
+silero-vad>=5.0
+torch>=2.0
+
+# TTS
+piper-tts>=1.2
+
+# LLM
+anthropic>=0.25
+ollama>=0.2
+
+# Utils
+python-dotenv>=1.0
+websockets>=12.0
