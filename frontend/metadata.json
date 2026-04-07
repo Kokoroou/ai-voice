@@ -1,0 +1,5 @@
+{
+  "name": "Live2D Voice Agent",
+  "description": "A web app for voice communication with an AI Agent represented by a Live2D avatar.",
+  "requestFramePermissions": ["microphone"]
+}

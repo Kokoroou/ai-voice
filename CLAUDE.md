@@ -72,3 +72,40 @@ Key env vars:
 - **Phase 5:** VPS deploy (Nginx + WSS + systemd)
 
 Do not introduce Pipecat or other pipeline frameworks until Phase 2.
+
+## Frontend
+
+React 19 + Vite + Tailwind CSS v4, located in `frontend/`.
+
+```bash
+cd frontend && npm install
+npm run dev        # dev server at http://localhost:3000
+npm run build      # production build into frontend/dist/
+```
+
+Backend serves the production build at `http://localhost:8000` via `StaticFiles(directory="frontend")`.
+
+### Frontend state machine
+
+```
+idle → connecting → recording → processing → speaking → recording → ...
+```
+
+- **idle**: disconnected, mic button shows `MicOff`
+- **connecting**: WebSocket opening, spinner
+- **recording**: `MediaRecorder` running (WebM/Opus, 250 ms chunks), binary frames sent to server; VAD on server triggers the transition
+- **processing**: server sends `{"type": "processing"}` → client stops mic, shows spinner
+- **speaking**: server sends `{"type": "audio_ready"}` → client plays WAV chunks via `AudioContext.decodeAudioData()` with scheduled `nextPlayTimeRef`; `{"type": "done"}` → waits for audio to finish, then auto-resumes recording
+
+### Frontend key files
+
+| File | Purpose |
+|---|---|
+| `frontend/src/App.tsx` | Full app — state machine, WebSocket client, MediaRecorder, Web Audio playback |
+| `frontend/src/index.css` | `@import "tailwindcss"` only |
+| `frontend/vite.config.ts` | Vite config; defines `VITE_WS_URL` env var |
+| `frontend/.env.example` | Copy to `.env`; set `VITE_WS_URL=ws://localhost:8000/ws` |
+
+### Frontend env var
+
+`VITE_WS_URL` — WebSocket backend URL. Defaults to `ws://localhost:8000/ws` if not set. Change to `wss://` in Phase 5.

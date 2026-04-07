@@ -11,11 +11,11 @@ Hệ thống trò chuyện giọng nói với AI theo mô hình **half-duplex**,
 | LLM | Claude API hoặc Ollama (`qwen2.5:7b`) |
 | TTS | Piper TTS (`vi_VN-vivos`) |
 | VAD | silero-vad |
-| Frontend | HTML đơn thuần, Web Audio API |
+| Frontend | React 19 + Vite + Tailwind CSS v4 |
 
 ## Cài đặt
 
-### 1. Cài dependencies
+### 1. Cài backend dependencies
 
 ```bash
 pip install -r requirements.txt
@@ -29,24 +29,41 @@ wget -P models/ https://huggingface.co/rhasspy/piper-voices/resolve/v1.0.0/vi/vi
 wget -P models/ https://huggingface.co/rhasspy/piper-voices/resolve/v1.0.0/vi/vi_VN/vivos/x_low/vi_VN-vivos-x_low.onnx.json
 ```
 
-### 3. Cấu hình
+### 3. Cấu hình backend
 
 ```bash
 cp .env.example .env
 # Điền ANTHROPIC_API_KEY (nếu dùng Claude)
 ```
 
-### 4. Chạy
+### 4. Cài frontend dependencies
+
+```bash
+cd frontend
+npm install
+cp .env.example .env
+```
+
+### 5. Chạy backend
 
 ```bash
 uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
 ```
 
-Mở trình duyệt tại `http://localhost:8000`.
+### 6. Chạy frontend (dev)
+
+```bash
+cd frontend
+npm run dev
+```
+
+Mở trình duyệt tại `http://localhost:3000`.
+
+> Frontend production build được serve trực tiếp bởi FastAPI tại `http://localhost:8000` (sau khi `npm run build`).
 
 ## Cách dùng
 
-Giữ nút 🎤 để nói, thả ra để gửi. Hệ thống tự phát hiện khi bạn ngừng nói qua VAD.
+Nhấn nút mic để bắt đầu session. Nói bình thường — VAD tự phát hiện khi bạn ngừng nói và kích hoạt pipeline. Nhấn lại để kết thúc session.
 
 ## Dùng Ollama thay Claude API
 
